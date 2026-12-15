@@ -60,13 +60,59 @@ aside .row{margin-bottom:22px;letter-spacing:4px}
 nav button{display:grid;grid-template-columns:42px 1fr 55px;align-items:center;text-align:left;letter-spacing:2px;width:100%;height:6.5vh;min-height:42px;border-top:1px solid #fff2}
 nav small{color:var(--sand)}
 #finish{right:var(--edge);bottom:24%}
-body.mobile{display:grid;place-items:center;min-height:100svh;overflow:auto;text-align:center;background:radial-gradient(ellipse at bottom,#132139,#040811)}
-.mobile>*:not(#mobile){display:none!important}
-#mobile{width:min(100vw,900px);padding:28px 0}
-#mobile h2{font-size:38px;margin:12px auto 36px}
-video{width:100%;aspect-ratio:16/9;background:black}
-#mobile p{font-size:13px;color:#bac3d1;line-height:1.9;letter-spacing:2px}
+body.unsupported{display:grid;place-items:center;min-height:100svh;overflow:auto;text-align:center;background:radial-gradient(ellipse at bottom,#132139,#040811)}
+.unsupported>*:not(#unsupported){display:none!important}
+#unsupported{width:min(100vw,900px);padding:28px 0}
+#unsupported h2{font-size:38px;margin:12px auto 36px}
+
+#unsupported p{font-size:13px;color:#bac3d1;line-height:1.9;letter-spacing:2px}
+
 @media(max-width:800px){#gesture,#volume{display:none}.row{gap:10px}.introBtns{gap:16px}}
+@media(pointer:coarse),(max-width:640px){
+ :root{--edge:max(18px,env(safe-area-inset-left),env(safe-area-inset-right))}
+ body{overscroll-behavior:none;-webkit-user-select:none}
+ button,select,input{touch-action:manipulation}
+ header{top:max(4vh,env(safe-area-inset-top));font-size:16px}
+ header svg{width:34px}
+ #cover{left:var(--edge)}
+ #spec{font-size:10px;letter-spacing:1px;bottom:max(5vh,env(safe-area-inset-bottom))}
+ #start,#again{padding:13px 14px;font-size:14px}
+ #dock{padding:34px var(--edge) max(10px,env(safe-area-inset-bottom));transition:none}
+ #gesture,#volume{display:none}
+ #dock .row{gap:2px}
+ #dock button{min-width:28px;min-height:42px;justify-content:center}
+ #dock button,#dock select{font-size:12px}
+ #dock select{max-width:74px}
+ #place{font-size:14px}
+ #seek{height:26px;background:linear-gradient(to right,var(--sand) var(--progress,0%),#ffffff40 0) center/100% 4px no-repeat}
+ #seek::-webkit-slider-thumb{width:16px;height:16px}
+ #log{bottom:28%;font-size:14px;padding:4px 12px;max-width:85vw}
+ #chapter{font-size:18px;top:max(6vh,env(safe-area-inset-top))}
+ #finish{bottom:38%}
+ #message{bottom:20vh}
+ #hide{display:none!important}
+ .spacer{display:none}
+ time{font-size:12px}
+}
+@media(max-width:600px) and (orientation:portrait){
+ #cover{top:62%}
+ h1{font-size:clamp(34px,11vw,53px);margin:18px 0 12px}
+ .english{font-size:11px}
+ .eyebrow{font-size:10px}
+ .introBtns{margin-top:32px}
+ .intro .grade{background:linear-gradient(0deg,#030811ec,transparent 84%)}
+ #finish{bottom:47%}
+}
+@media(max-height:480px){
+ #cover{left:6%;top:52%}
+ h1{font-size:36px;margin:8px 0}
+ .introBtns{margin-top:18px}
+ .english{font-size:11px}
+ #spec{display:none}
+ #log{bottom:34%}
+ #message{bottom:9vh}
+ #dock{padding-top:12px}
+}
 </style>
 </head>
 <body class="intro">
@@ -74,12 +120,12 @@ video{width:100%;aspect-ratio:16/9;background:black}
 <header><svg viewBox="-28 -28 56 56"><circle r="17"/><ellipse rx="29" ry="7" transform="rotate(-32)"/><circle fill="currentColor" r="2.3" cx="11" cy="-13"/></svg>
 <div>星 渊<small>ABYSSAL ODYSSEY</small></div></header>
 <section id="cover">
-<div class="eyebrow"><i></i>深空航行记录　 /　 012</div>
+<div class="eyebrow"><i></i>逆行救援　 /　 RESCUE  01</div>
 <h1>最后的回响</h1><div class="english">THE LAST ECHO</div>
-<div class="introBtns"><button id="start" disabled><span class="playIcon"></span>开始航行</button>
-<button class="menu">章节选择 <span>↗</span></button></div>
+<div class="introBtns"><button id="start" disabled><span class="playIcon"></span>启动救援艇</button>
+<button class="menu">航道选择 <span>↗</span></button></div>
 </section>
-<div id="spec">实时 3D　 /　 12 分钟　 /　 建议佩戴耳机</div>
+<div id="spec">实时 3D　 /　 8 分钟　 /　 含翻滚与强光</div>
 <div id="message" role="status">正在准备航程</div>
 <div id="chapter"></div>
 <div id="log"><small></small><div></div></div>
@@ -87,28 +133,26 @@ video{width:100%;aspect-ratio:16/9;background:black}
 <div id="dock">
 <div class="row"><button class="menu"><b id="num"></b><span id="place"></span>　⌃</button>
 <div id="gesture">拖动环顾　 ·　 滚轮变焦　 ·　 R 复位</div><time></time></div>
-<div id="track"><div id="ticks"></div><input id="seek" type="range" aria-label="航程进度" min="0" max="720" step="0.01" value="0"></div>
+<div id="track"><div id="ticks"></div><input id="seek" type="range" aria-label="航程进度" min="0" max="480" step="0.01" value="0"></div>
 <div class="row"><button id="play" title="播放 / 暂停　空格"></button><button id="mute" title="静音　M"></button>
 <input type="range" id="volume" aria-label="音量" value="75"><div class="spacer"></div>
-<button id="reset" title="恢复运镜　R">恢复运镜</button>
-<button id="soft" aria-pressed="false" title="减弱强光与侧倾">舒缓</button>
+<button id="reset" title="恢复航向　R">复位</button>
+<button id="cabin" aria-pressed="true" title="显示或隐藏驾驶舱　C">座舱</button><button id="soft" aria-pressed="false" title="减弱强光与侧倾">舒缓</button>
 <select aria-label="画质" id="quality"><option value="0">自动画质</option><option value="1">原生画质</option><option value=".8">均衡画质</option><option value=".6">流畅画质</option></select>
 <button id="hide" title="隐藏界面　H"></button><button id="full" title="全屏　F"></button></div>
 </div>
 <aside hidden><div class="row"><strong>航程章节</strong><button id="close" aria-label="关闭">×</button></div><nav></nav></aside>
-<section id="mobile" hidden><div class="english">ABYSSAL ODYSSEY</div><h2>最后的回响</h2>
-<video playsinline controls preload="none"></video>
-<p>航行预告　 /　 01:00</p><p>使用支持 WebGL 2 的电脑浏览器<br>体验完整的 12 分钟实时航程</p></section>
+<section id="unsupported" hidden><div class="english">ABYSSAL ODYSSEY</div><h2>最后的回响</h2>
+<p>无法启动 3D 渲染。<br>请启用硬件加速或使用支持 WebGL 2 的浏览器。</p></section>
 <script>
-const canvas=document.querySelector('#sky')
-if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&matchMedia('(pointer:coarse)').matches)||!document.createElement('canvas').getContext('webgl2')){
- document.body.className='mobile'
- document.querySelector('#mobile').hidden=false
- document.querySelector('video').poster='poster.jpg'
- document.querySelector('video').src='trailer.mp4'
+const probe=document.createElement('canvas').getContext('webgl2')
+if(!probe){
+ document.body.className='unsupported'
+ document.querySelector('#unsupported').hidden=false
 }else{
+ probe.getExtension('WEBGL_lose_context')?.loseContext()
  const script=document.createElement('script')
- script.src='./voyage.js'
+ script.src='./voyage.js?v=rescue01'
  script.onerror=()=>document.querySelector('#message').textContent='播放器加载失败，请检查文件是否完整。'
  document.body.append(script)
 }
